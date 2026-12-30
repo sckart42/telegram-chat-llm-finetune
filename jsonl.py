@@ -14,6 +14,7 @@ for i in rawmessages:
             elif p.get("text", "") and p["type"] != "link":
                 a += p["text"]
         i["text"] = a
+    i["text"] = i["text"].replace("\n", " ")
 
     if i["type"] == "message" and not i.get("file", "") and not i.get("photo", "") and i["text"] or i.get("sticker_emoji", ""): # longest and most unreadable condition ever?
         if i.get("media_type") == "sticker":
