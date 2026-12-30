@@ -23,9 +23,18 @@ for i in rawmessages:
 text = []
 x = 0
 for i in messages:
-    if x > 0 and messages[x]["from"] == messages[x-1]["from"]:
-        text[-1] = text[-1] + " " + i["text"]
+    if x > 0 and i["from"] == messages[x-1]["from"] and int(messages[x]["date_unixtime"]) - 3000 < int(messages[x-1]["date_unixtime"]):
+        text[-1][-1] = text[-1][-1] + " " + i["text"]
+    elif x > 0 and i["from"] != messages[x-1]["from"] and int(messages[x]["date_unixtime"]) - 3000 < int(messages[x-1]["date_unixtime"]):
+        text[-1].append(i["text"])
     else:
-        text.append(i["text"])
+        text.append([i["text"]])
 
     x += 1
+
+
+
+with open("train.jsonl", "w", encoding="utf-8") as f:
+    for i in text:
+        line = {"text": "\n".join(i) + "\n"}
+        f.write(json.dumps(line, ensure_ascii=False) + "\n")
