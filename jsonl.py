@@ -34,7 +34,7 @@ for i in messages:
 
 
 
-with open("train.jsonl", "w", encoding="utf-8") as f:
+with open("train.jsonl", "a", encoding="utf-8") as f:
     for i in text:
         line = {"text": "\n".join(i) + "\n"}
         f.write(json.dumps(line, ensure_ascii=False) + "\n")
