@@ -36,7 +36,9 @@ turns into
 
 - Each line is a "conversation". A conversation is a sequence of messages (or a single message if someone was left on read) with pauses no longer than 50 minutes; if there was a pause longer than 50 minutes, a new conversation is assumed. 
 
-- Messages from different people in a conversation are separated by a line break (`\n`). Messages from the same person in a conversation are separated by a space and are interpreted as a single message.  
+- Messages from different people in a conversation are separated by a line break (`\n`). Messages from the same person in a conversation are separated by a space and are interpreted as a single message.
+
+   - Actual line breaks in messages are replaced with a regular space.
 
 - Conversations end with a line break (`\n`).
 
