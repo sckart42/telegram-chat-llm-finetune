@@ -35,16 +35,11 @@ turns into
 ```
 
 - Each line is a "conversation". A conversation is a sequence of messages (or a single message if someone was left on read) with pauses no longer than 50 minutes; if there was a pause longer than 50 minutes, a new conversation is assumed. 
-
 - Messages from different people in a conversation are separated by a line break (`\n`). Messages from the same person in a conversation are separated by a space and are interpreted as a single message.
-
    - Actual line breaks in messages are replaced with a regular space.
-
 - Conversations end with a line break (`\n`).
-
 - Messages with attachments are skipped, the caption doesn't get added to the data. Links are stripped, unless it's a hyperlink, in which case, the text of the hyperlink is added to the data as plain text.
-
   - An exception to the rule above: stickers aren't skipped and instead are turned into their sticker emoji. If a sticker doesn't have a corresponding emoji, it will be skipped.
-
+- Forwarded messages are added as messages coming directly from the person forwarding them.
 
 You can change the length of the pause that defines a new conversation by entering the new length in seconds in place of the two `3000`s in the code.
